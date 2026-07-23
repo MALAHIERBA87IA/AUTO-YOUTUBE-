@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-07-24",
+  "title": "Título de la lección",
+  "slug": "titulo-de-la-leccion",
+  "project": "ESCUELA_MH_AI",
+  "status": "review",
+  "source": {
+    "title": "Nombre de la fuente",
+    "url": "https://ejemplo.com"
+  },
+  "lesson_markdown": "# Título\n\nContenido completo de la lección.",
+  "voice_script": "Texto completo para la voz en off.",
+  "scenes": [
+    {
+      "id": 1,
+      "start": "00:00",
+      "end": "00:05",
+      "narration": "Texto narrado en esta escena.",
+      "broll": "Descripción del recurso visual.",
+      "screen_text": "Texto breve en pantalla"
+    }
+  ],
+  "subtitles_srt": "1\n00:00:00,000 --> 00:00:05,000\nTexto del subtítulo.",
+  "social": {
+    "hook": "Hook principal",
+    "copy": "Copy para redes",
+    "cta": "Llamado a la acción"
+  },
+  "tags": [
+    "escuela-mh",
+    "inteligencia-artificial"
+  ]
+}
