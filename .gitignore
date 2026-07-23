@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.env
+mh_daily_ingest/output/*
+!mh_daily_ingest/output/.gitkeep
+mh_telegram_receiver/inbox/*
+!mh_telegram_receiver/inbox/.gitkeep
+mh_telegram_receiver/processed/*
+!mh_telegram_receiver/processed/.gitkeep
+mh_telegram_receiver/failed/*
+!mh_telegram_receiver/failed/.gitkeep
+mh_telegram_receiver/logs/*
+!mh_telegram_receiver/logs/.gitkeep
