@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es-MX"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d12"><meta name="description" content="Panel privado de inteligencia para MALAHIERBA AI">
+<title>MH YouTube Intelligence</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg">
+<style>
+:root{--bg:#080d12;--panel:#101820;--line:#26333e;--bone:#f4f1e8;--muted:#9aa8b2;--lime:#c4f542;--r:17px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--bone);font:15px/1.45 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:20px 16px 50px}header,.hero,.head,.foot{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{padding:8px 0 20px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px}.mark{background:var(--lime);color:#080d12;font-weight:950;padding:12px;border-radius:12px}
+.eyebrow{font:11px ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--lime)}h1{font-size:17px;margin:2px 0}h2{font-size:clamp(30px,5vw,43px);line-height:1.02;letter-spacing:-.05em;margin:8px 0}.muted{color:var(--muted);font-size:13px}
+.hero{padding:28px 0 16px;align-items:end}.btn{border:1px solid var(--line);background:#17222b;color:var(--bone);padding:10px 13px;border-radius:10px;font-weight:650}.primary{background:var(--lime);color:#111;border-color:var(--lime)}
+.note{padding:13px 15px;background:#151d17;border:1px solid #394b22;border-radius:12px;color:#d9e8bd;font-size:13px;margin:10px 0 18px}.note b{color:var(--lime)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:17px;min-width:0}.label{font-size:12px;color:var(--muted)}.value{font-size:clamp(27px,4vw,35px);font-weight:850;letter-spacing:-.05em;margin:6px 0;font-variant-numeric:tabular-nums}.delta{font-size:12px;color:var(--lime)}
+.head{margin:27px 0 12px}.head h3{font-size:17px;margin:0}.head span{font:10px ui-monospace,monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:12px}.bars{display:grid;gap:13px;margin-top:15px}.bar{display:grid;grid-template-columns:145px 1fr 65px;gap:10px;align-items:center;font-size:12px}.track,.progress{height:9px;background:#27333c;border-radius:20px;overflow:hidden}.fill{height:100%;background:var(--lime);border-radius:20px}.right{text-align:right;color:var(--muted)}
+.progress{height:12px;margin:9px 0}.progress .fill{width:26.8%}
+.videos{display:grid}.video{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.video:last-child{border:0}.rank{color:var(--lime);font:12px ui-monospace,monospace}.video b{font-size:13px;display:block}.video small{font-size:11px;color:var(--muted)}.views{font-weight:800;font-variant-numeric:tabular-nums}
+.insights{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.insight{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}.insight p{color:var(--muted);font-size:13px;margin:6px 0 0}
+table{width:100%;border-collapse:collapse;min-width:500px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:12px}th{color:var(--muted);font:10px ui-monospace,monospace;text-transform:uppercase}.scroll{overflow:auto}
+.foot{margin-top:30px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font:10px ui-monospace,monospace;letter-spacing:.08em}
+dialog{background:var(--panel);color:var(--bone);border:1px solid var(--line);border-radius:16px;width:min(500px,calc(100% - 24px));padding:20px}dialog::backdrop{background:#000b}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:var(--muted)}.field input{background:#080d12;color:var(--bone);border:1px solid var(--line);padding:10px;border-radius:8px;width:100%}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.insights{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.bar{grid-template-columns:105px 1fr 60px}main{padding:14px 12px 35px}.foot{font-size:9px}}
+</style></head><body><main>
+<header><div class="brand"><div class="mark">MH</div><div><div class="eyebrow">MalaHierba AI</div><h1>YouTube Intelligence</h1></div></div><div class="muted">MVP 01 · MODO LOCAL</div></header>
+<section class="hero"><div><div class="eyebrow">Channel control / 14.12.2026</div><h2>El canal está<br>agarrando vuelo.</h2><div class="muted">@malahierba_ai · panel de rendimiento</div></div><div><button class="btn" id="export">Exportar</button> <button class="btn primary" id="update">Actualizar corte</button></div></section>
+<div class="note"><b>Fuente de datos:</b> cifras iniciales proporcionadas por el creador. Esta versión aún no está conectada a YouTube Analytics. Los cortes y cambios se guardan en este dispositivo.</div>
+<section class="grid">
+<div class="card"><div class="label">Suscriptores</div><div class="value" id="subs">268</div><div class="delta" id="subdelta">+42 en un día</div></div>
+<div class="card"><div class="label">Vistas acumuladas</div><div class="value" id="views">89,360</div><div class="delta" id="viewdelta">+20,318 en un día</div></div>
+<div class="card"><div class="label">Videos publicados</div><div class="value" id="videos">115</div><div class="muted">Inventario del canal</div></div>
+<div class="card"><div class="label">Meta de 1,000 suscriptores</div><div class="value" id="percent">26.8%</div><div class="muted">Progreso inicial</div></div>
+</section>
+<div class="head"><h3>Lectura por línea editorial</h3><span>Hipótesis iniciales</span></div>
+<section class="two"><div class="card"><div class="label">Prioridad de contenido</div><div class="bars" id="bars"></div><p class="muted">Índice editorial preliminar, no datos directos de Analytics.</p></div>
+<div class="card"><div class="label">Camino a 1,000 suscriptores</div><div class="value" id="remaining">732</div><div class="muted">Suscriptores restantes</div><div class="progress"><div class="fill" id="progress"></div></div><div class="muted" id="progresslabel">268 / 1,000</div><p class="muted">Para ingresos por anuncios también se requieren 4,000 horas públicas válidas en 12 meses o 10 millones de vistas válidas de Shorts en 90 días, además de cumplir las políticas.</p></div></section>
+<div class="head"><h3>Shorts destacados</h3><span>Vistas compartidas</span></div><section class="card"><div class="videos" id="shorts"></div></section>
+<div class="head"><h3>Decisiones editoriales</h3><span>Prioridades</span></div><section class="insights">
+<div class="insight"><b>01 · Conservar</b><p>Carros de la banda, transformaciones, autos a escala y nostalgia. El Tsuru es la señal más fuerte del corte.</p></div>
+<div class="insight"><b>02 · Corregir</b><p>Títulos con emoción e historia en español. Probar preguntas concretas en comentarios fijados.</p></div>
+<div class="insight"><b>03 · Experimentar</b><p>Probar CUSTOM DEL PUERTO como serie semanal y medir retención, retorno y suscriptores por episodio.</p></div></section>
+<div class="head"><h3>Historial de cortes</h3><span>Almacenamiento local</span></div><section class="card scroll"><table><thead><tr><th>Fecha</th><th>Suscriptores</th><th>Vistas</th><th>Nota</th></tr></thead><tbody id="history"></tbody></table></section>
+<footer class="foot"><span>POWERED BY MALAHIERBA</span><span>TECNOLOGÍA QUE IMPULSA, NO REEMPLAZA.</span></footer>
+</main>
+<dialog id="modal"><form id="form"><div class="eyebrow">Channel snapshot</div><h3>Actualizar corte</h3><div class="fields">
+<div class="field"><label>Suscriptores</label><input id="fsubs" type="number" min="0" required></div><div class="field"><label>Vistas totales</label><input id="fviews" type="number" min="0" required></div>
+<div class="field"><label>Videos publicados</label><input id="fvideos" type="number" min="0" required></div><div class="field"><label>Fecha</label><input id="fdate" type="date" required></div>
+<div class="field full"><label>Nota</label><input id="fnote" placeholder="Qué cambió desde el último corte"></div></div><div class="dialog-actions"><button type="button" class="btn" id="cancel">Cancelar</button><button class="btn primary">Guardar corte</button></div></form></dialog>
+<script>
+const seed={subs:268,views:89360,videos:115,subDelta:42,viewDelta:20318,formats:[["Carros / transformaciones",100],["Autos a escala",58],["Historias / nostalgia",44],["Cruces / basket",32],["Otros formatos",12]],shorts:[["Tsuru tuneado",14312,"Transformación",273],["No todos los autos nacieron para quedarse",9888,"Emocional"],["Motos a Escala",5408,"Escala"],["Slam Dunk",4324,"Cruce / basket"],["Un viejo Shadow",2777,"Nostalgia"],["RX7 a escala",1991,"Escala"],["Herencia de un legado familiar",1725,"Historia"],["Los Mecánicos Más Locos",1384,"Comedia"]],history:[{date:"2026-12-14",subs:268,views:89360,note:"Corte inicial compartido por el creador."}]};
+let d;try{d=JSON.parse(localStorage.getItem("mhyi-v1"))||seed}catch(e){d=seed}
+const n=x=>Number(x||0).toLocaleString("es-MX"),safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function draw(){
+document.getElementById("subs").textContent=n(d.subs);document.getElementById("views").textContent=n(d.views);document.getElementById("videos").textContent=n(d.videos);
+document.getElementById("subdelta").textContent=(d.subDelta>=0?"+":"")+n(d.subDelta)+" desde el corte anterior";document.getElementById("viewdelta").textContent=(d.viewDelta>=0?"+":"")+n(d.viewDelta)+" desde el corte anterior";
+let p=Math.min(100,d.subs/10);document.getElementById("percent").textContent=p.toFixed(1)+"%";document.getElementById("remaining").textContent=n(Math.max(0,1000-d.subs));document.getElementById("progress").style.width=p+"%";document.getElementById("progresslabel").textContent=n(d.subs)+" / 1,000";
+let max=Math.max(...d.formats.map(x=>x[1]));document.getElementById("bars").innerHTML=d.formats.map(x=>'<div class="bar"><span>'+safe(x[0])+'</span><div class="track"><div class="fill" style="width:'+(x[1]/max*100)+'%"></div></div><span class="right">'+(x[1]===100?"Prioridad":x[1]+"/100")+'</span></div>').join("");
+document.getElementById("shorts").innerHTML=[...d.shorts].sort((a,b)=>b[1]-a[1]).map((v,i)=>'<div class="video"><div class="rank">#'+String(i+1).padStart(2,"0")+'</div><div><b>'+safe(v[0])+'</b><small>'+safe(v[2])+(v[3]?' · '+n(v[3])+' likes':'')+'</small></div><div class="views">'+n(v[1])+'</div></div>').join("");
+document.getElementById("history").innerHTML=[...d.history].reverse().map(h=>'<tr><td>'+safe(h.date)+'</td><td>'+n(h.subs)+'</td><td>'+n(h.views)+'</td><td>'+safe(h.note)+'</td></tr>').join("");
+}
+function persist(){localStorage.setItem("mhyi-v1",JSON.stringify(d));draw()}
+const modal=document.getElementById("modal");
+document.getElementById("update").onclick=()=>{fsubs.value=d.subs;fviews.value=d.views;fvideos.value=d.videos;fdate.value=new Date().toISOString().slice(0,10);fnote.value="";modal.showModal()};
+document.getElementById("cancel").onclick=()=>modal.close();
+document.getElementById("form").onsubmit=e=>{e.preventDefault();let oldS=d.subs,oldV=d.views;d.subs=+fsubs.value;d.views=+fviews.value;d.videos=+fvideos.value;d.subDelta=d.subs-oldS;d.viewDelta=d.views-oldV;d.history.push({date:fdate.value,subs:d.subs,views:d.views,note:fnote.value});persist();modal.close()};
+document.getElementById("export").onclick=()=>{let b=new Blob([JSON.stringify(d,null,2)],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="malahierba-ai-data.json";a.click();URL.revokeObjectURL(u)};
+draw();if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script></body></html>
